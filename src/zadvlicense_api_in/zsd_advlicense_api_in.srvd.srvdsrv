@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition For ADVLICENSE API'
+define service ZSD_ADVLICENSE_API_IN {
+  expose ZC_ADVLICENSE_API_IN;
+}

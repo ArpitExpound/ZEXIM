@@ -1,0 +1,66 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: { typeName: 'Rodtep',
+                typeNamePlural: 'Rodtep'}}
+annotate entity zi_inv_rodtep with
+{
+  @UI.facet: [{  id : 'Item05',
+  purpose: #STANDARD,
+  type: #IDENTIFICATION_REFERENCE,
+  label: 'Rodtep',
+  position: 60
+  }]
+
+  @UI.hidden: true
+  Itemid;
+  @UI.hidden: true
+  @UI: { lineItem: [{ position: 10 }],
+  identification:  [{ position: 10 }],
+  selectionField:  [{ position: 10 }] }
+  Headid;
+  //    @UI: { lineItem: [{ position: 20 }],
+  //  identification:  [{ position: 20 }] }
+  //    Invunit;
+  @UI: { lineItem: [{ position: 20 }],
+  identification:  [{ position: 30 }] }
+  Invqty;
+  //    @UI: { lineItem: [{ position: 20 }],
+  //  identification:  [{ position: 40 }] }
+  //    Invcurr;
+  @UI: { lineItem: [{ position: 20 }],
+  identification:  [{ position: 50 }] }
+  Invamt;
+  @UI: { lineItem: [{ position: 20 }],
+  identification:  [{ position: 60 }] }
+  AdvNo;
+  //    @UI: { lineItem: [{ position: 20 }],
+  //  identification:  [{ position: 70 }] }
+  //    Advunit;
+  @UI: { lineItem: [{ position: 20 }],
+  identification:  [{ position: 80 }] }
+  Advqty;
+  //    @UI: { lineItem: [{ position: 20 }],
+  //  identification:  [{ position: 90 }] }
+  //    Advcurr;
+  @UI: { lineItem: [{ position: 20 }],
+  identification:  [{ position: 100 }] }
+  Advamt;
+  @UI: { lineItem: [{ position: 20 }],
+  identification:  [{ position: 110 }] }
+  rodtep_issuedt;
+  @UI: { lineItem: [{ position: 20 }],
+  identification:  [{ position: 120 }] }
+  roadtep_rate;
+  @UI: { lineItem: [{ position: 20 }],
+  identification:  [{ position: 130 }] }
+  roadtep_value;
+
+  @UI: { lineItem: [{ position: 20 }],
+  identification:  [{ position: 140 }] }
+  roadtep_inramt;
+//  @UI: { lineItem: [{ position: 20 }],
+//  identification:  [{ position: 150 }] }
+//  roadtep_inrcur;
+  /* Associations */
+  //    _ADV_HEAD;
+}

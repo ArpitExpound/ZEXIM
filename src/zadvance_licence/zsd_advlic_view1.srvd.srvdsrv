@@ -1,0 +1,5 @@
+@EndUserText.label: 'SD For Advance Licence'
+define service ZSD_ADVLIC_VIEW1 {
+  expose zc_advlic_head1 as ADVLIC_HEAD;
+  expose ZC_advlic_ITEM1 as ADVLIC_ITEM;
+}

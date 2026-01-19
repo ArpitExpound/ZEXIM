@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "IGCR Bond",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "IGCR Bond"
+  },
+  "ui5AppDetails": {
+    "appId": "zigcrbond"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_2C151C8CDC707CA452DC7495D0A4C8C544E31EEF_TM",
+    "semanticObject": "zso_igcrbond",
+    "action": "Print",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_2C151C8CDC707CA452DC7495D0A4C8C544E31EEF_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "IGCR Bond"
+      }
+    }
+  ]
+}

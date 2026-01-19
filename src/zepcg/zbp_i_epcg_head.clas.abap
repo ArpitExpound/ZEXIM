@@ -1,0 +1,9 @@
+CLASS zbp_i_epcg_head DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zi_epcg_head.
+protected section.
+private section.
+ENDCLASS.
+
+
+
+CLASS ZBP_I_EPCG_HEAD IMPLEMENTATION.
+ENDCLASS.

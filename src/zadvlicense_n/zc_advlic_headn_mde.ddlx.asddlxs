@@ -1,0 +1,201 @@
+@Metadata.layer: #CUSTOMER
+@UI.headerInfo:{
+    typeName: 'Adv License Header',
+    typeNamePlural: 'Adv License Header',
+    title:{ value: 'SystemNo' }
+  }
+annotate entity zc_advlic_headn with
+{
+  @UI.facet: [
+               {
+                    purpose: #HEADER,
+                    type: #DATAPOINT_REFERENCE,
+                    label: 'Adv License Header',
+                    position: 10,
+                    targetQualifier: 'price_data'
+                },
+
+                {
+                    purpose: #HEADER,
+                    type: #DATAPOINT_REFERENCE,
+                    label: 'Status',
+                    position: 20,
+                    targetQualifier: 'status'
+                },
+
+
+               {  id : 'Header',
+                 purpose: #STANDARD,
+                 type: #IDENTIFICATION_REFERENCE,
+                 label: 'Adv License Header',
+                 position: 10 },
+               { id : 'Item',
+                 purpose: #STANDARD,
+                 type: #LINEITEM_REFERENCE,
+                 label: 'Adv License Item',
+                 position: 20,
+                 targetElement: '_ADV_ITE'}]
+
+  @UI.hidden: true
+  Headid;
+
+  //@UI: { lineItem:[{ position: 05 }],
+  //identification: [{ position: 05 }],
+  //selectionField: [{ position: 05 }] }
+  //Zcategory; //Commented by rutikk 27.01.2025
+
+  @UI: { lineItem:[{ position: 10 }],
+  identification: [{ position: 10 }],
+  selectionField: [{ position: 10 }] }
+  SystemNo;
+  @UI: { lineItem:[{ position: 20 }],
+  identification: [{ position: 20 }],
+  selectionField: [{ position: 20 }] }
+  FileNo;
+  @UI: { lineItem:[{ position: 30 }],
+  identification: [{ position: 30 }],
+  selectionField: [{ position: 30 }] }
+  AdvNo;
+  @UI: { lineItem:[{ position: 40 }],
+  identification: [{ position: 40 }],
+  selectionField: [{ position: 40 }] }
+  AdvDate;
+  @UI: { lineItem:[{ position: 50 }],
+  identification: [{ position: 50 }] }
+  ImpDate;
+  @UI: { lineItem:[{ position: 60 }],
+  identification: [{ position: 60 }] }
+  ExpDate;
+  @UI: { lineItem:[{ position: 70 }],
+  identification: [{ position: 70 }] }
+  Por;
+  @UI: { lineItem:[{ position: 80 }],
+  identification: [{ position: 80 }] }
+  lcno_no;
+  @UI: { lineItem:[{ position: 90 }],
+  identification: [{ position: 90 }] }
+  LcnoDate;
+  @UI: { lineItem:[{ position: 100 }],
+  identification: [{ position: 100 }] }
+  LcDate;
+  //    LcifCurr;
+  @UI: { lineItem:[{ position: 110 }],
+  identification: [{ position: 110 }] }
+  LcifAmount;
+
+  @UI: { lineItem:[{ position: 120 }],
+  identification: [{ position: 120 }] }
+  inrcif_amount;
+
+  @UI: { lineItem:[{ position: 130 }],
+  identification: [{ position: 130 }] }
+  ExrImp;
+
+  @UI: { lineItem:[{ position: 131 }],
+  identification: [{ position: 131 }] }
+  ExrExp;
+
+  @UI: { lineItem:[{ position: 140 }],
+  identification: [{ position: 140 }] }
+  LfvfAmount;
+
+  @UI: { lineItem:[{ position: 150 }],
+  identification: [{ position: 150 }] }
+  inrfvf_amount;
+
+  @UI: { lineItem:[{ position: 160 }],
+  identification: [{ position: 160 }] }
+  for_curr;
+
+  //@UI: { lineItem:[{ position: 130 }],
+  //identification: [{ position: 130 }] }
+  //exrexp;
+  //    ForCurr;
+
+  @UI: { lineItem:[{ position: 170 }],
+     identification: [{ position: 170 }] }
+  SionNo;
+  @UI: { lineItem:[{ position: 180 }],
+  identification: [{ position: 180 }] }
+  ImpReDate;
+
+  @UI: { lineItem:[{ position: 181 }],
+  identification: [{ position: 181 }] }
+  ExpReDate;
+
+  @UI: { lineItem:[{ position: 190 }],
+  identification: [{ position: 190 }] }
+  ValAdd;
+
+  //    DsCurr;
+  @UI: { lineItem:[{ position: 200 }],
+     identification: [{ position: 210 }] }
+  DsVal;
+  @UI: { lineItem:[{ position: 220 }],
+  identification: [{ position: 230 }] }
+  DsPer;
+  @UI: { lineItem:[{ position: 240 }],
+  identification: [{ position: 240 }] }
+  BondNo;
+  @UI: { lineItem:[{ position: 250 }],
+  identification: [{ position: 250 }] }
+  BondDate;
+  @UI: { lineItem:[{ position: 260 }],
+  identification: [{ position: 260 }] }
+  @UI.dataPoint: { qualifier: 'price_data', title: 'Bond Amount' }
+  BondAmount;
+  //    BondCurrency;
+  @UI: { lineItem:[{ position: 270 }],
+     identification: [{ position: 270 }] }
+  BgNo;
+  @UI: { lineItem:[{ position: 280 }],
+  identification: [{ position: 280 }] }
+  BgDate;
+
+  //    BgCurr;
+  @UI: { lineItem:[{ position: 290 }],
+     identification: [{ position: 290 }] }
+  BgAmount;
+  @UI: { lineItem:[{ position: 300 }],
+  identification: [{ position: 300 }] }
+  BgPer;
+  @UI: { lineItem:[{ position: 310 }],
+  identification: [{ position: 310 }] }
+  manf_name;
+
+  @UI: { lineItem:[{ position: 311 }],
+  identification: [{ position: 311 }] }
+  manf_name1;
+
+  @UI: { lineItem:[{ position: 312 }],
+  identification: [{ position: 312 }] }
+  manf_name2;
+
+  @UI.hidden: true
+  @UI: { lineItem:[{ position: 320 }],
+  identification: [{ position: 320 }] }
+  SumAdd;
+
+  @UI: { lineItem:[{ position: 330, criticality: 'Criticality', importance: #HIGH }],
+  identification: [{ position: 330, criticality: 'Criticality', importance: #HIGH }],
+  selectionField: [{ position: 50 }] }
+  @UI.dataPoint: { title: 'Status', qualifier: 'status', criticality: 'Criticality' }
+  Status;
+
+  @UI: { lineItem:[{ position: 340 }],
+  identification: [{ position: 340 }]
+   }
+  @UI.multiLineText: true
+  Remark1;
+  @UI.hidden: true
+  CreatedBy;
+  @UI.hidden: true
+  CreatedAt;
+  @UI.hidden: true
+  LastChangedBy;
+  @UI.hidden: true
+  LastChangedAt;
+  /* Associations */
+  // _ADV_ITEM;
+
+}

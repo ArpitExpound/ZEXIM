@@ -1,0 +1,115 @@
+@Metadata.layer: #CORE
+
+@UI: {
+  headerInfo: { typeName: 'IGCR Bond Items',
+                typeNamePlural: 'IGCR Bond Items',
+            //    title: { type: #STANDARD, label: 'IGCR Bond Items'  } } }
+
+title:{ value: 'Matnr' }, description:{ value: 'Maktx' } } }
+
+
+annotate entity ZC_IGCRBOND_ITEM with
+{
+
+  @UI.facet: [{  id : 'Item',
+   purpose: #STANDARD,
+
+   type: #IDENTIFICATION_REFERENCE,
+   label: 'IGCR Bond Item',
+   position: 10
+    }]
+
+  @UI.hidden: true
+  Itemid;
+
+  @UI.hidden: true
+  @UI: { lineItem: [{ position: 10 }],
+  identification:  [{ position: 10 }],
+  selectionField:  [{ position: 10 }] }
+  HeaderId;
+
+  @UI.hidden: true
+  @UI: { lineItem: [{ position: 11 }],
+  identification:  [{ position: 11 }],
+  selectionField:  [{ position: 11 }] }
+  LineItem;
+
+  @UI: { lineItem: [{ position: 09 }],
+  identification:  [{ position: 09 }],
+  selectionField:  [{ position: 09 }] }
+  Matnr;
+
+  @UI.hidden: true
+  @UI: { lineItem: [{ position: 21 }],
+  identification:  [{ position: 21 }],
+  selectionField:  [{ position: 21 }] }
+  Maktx;
+
+  @UI: { lineItem: [{ position: 30 }],
+  identification:  [{ position: 30 }],
+  selectionField:  [{ position: 30 }] }
+  Quatity;
+
+  @Consumption.valueHelpDefinition: [{ entity: { name:'I_AE_CnsmpnTaxCtrlCode', element: 'ConsumptionTaxCtrlCode'   } }]
+  @UI: { lineItem: [{ position: 50 }],
+  identification:  [{ position: 50 }] }
+  HnsCode;
+
+  @UI.hidden: true
+  @UI: { lineItem: [{ position: 55 }],
+  identification:  [{ position: 55 }] }
+  hns_desc;
+
+  @UI: { lineItem: [{ position: 60 }],
+  identification:  [{ position: 60 }] }
+  MaterialRate;
+
+  @UI: { lineItem: [{ position: 70 }],
+  identification:  [{ position: 70 }] }
+  AssessableValue;
+
+  @UI: { lineItem: [{ position: 90 }],
+  identification:  [{ position: 90 }] }
+  BasicSws;
+
+  @UI: { lineItem: [{ position: 110 }],
+  identification:  [{ position: 110 }] }
+  Igst;
+
+  //  @UI: { lineItem: [{ position: 120 }],
+  //  identification:  [{ position: 120 }] }
+  //  IgstWaerk;
+
+  @UI: { lineItem: [{ position: 120 }],
+  identification:  [{ position: 120 }] }
+  TotalDuty;
+
+  //  @UI: { lineItem: [{ position: 130 }],
+  //  identification:  [{ position: 130 }] }
+  //  TotalDutyWaerk;
+
+  @UI: { lineItem: [{ position: 140 }],
+  identification:  [{ position: 140 }] }
+  @UI.multiLineText: true
+  Remark2;
+
+  @UI: { lineItem: [{ position: 150 }],
+  identification:  [{ position: 150 }] }
+  @UI.multiLineText: true
+  user_input_tetx;
+
+  @UI.hidden: true
+  CreatedBy;
+
+  @UI.hidden: true
+  CreatedAt;
+
+  @UI.hidden: true
+  LastChangedBy;
+
+  @UI.hidden: true
+  LastChangedAt;
+  /* Associations */
+  //  _IGCRBOND_HEAD;
+
+}

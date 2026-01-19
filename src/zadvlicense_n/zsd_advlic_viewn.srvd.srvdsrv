@@ -1,0 +1,5 @@
+@EndUserText.label: 'SD Adv License'
+define service ZSD_advlic_VIEWN {
+  expose zc_advlic_headn as ADVLIC_HEADn;
+  expose zC_advlic_ITEMN as ADVLIC_ITEMn;
+}

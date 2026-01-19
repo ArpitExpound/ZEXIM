@@ -1,0 +1,23 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{ 
+  typeName: 'Total Records',
+  typeNamePlural: 'Total Records'
+
+}
+annotate entity ZI_PORTMAINTAIN
+    with 
+{
+   @UI.facet: [{ id : 'Port of Registration',
+  purpose: #STANDARD,
+  type: #IDENTIFICATION_REFERENCE,
+  label: 'Master Data',
+  position: 10 }]
+
+    @UI.selectionField: [{ position: 10 }]
+  @UI.lineItem: [{ position: 10 }]
+  @UI.identification: [{ position: 10 }]
+  Zport;
+  @UI.hidden: true
+  Headid;
+    
+}

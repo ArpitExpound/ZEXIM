@@ -1,0 +1,142 @@
+@Metadata.layer: #CORE
+
+@UI: {
+  headerInfo: { typeName: 'IGCR Bond',
+                typeNamePlural: 'IGCR Bonds',
+//                title: { type: #STANDARD, label: 'IGCR Bond'  } } }
+title:{ value: 'SystemNo' }, description:{ value: 'FileNo' } } }
+
+
+annotate entity ZC_IGCRBOND_HEAD with
+{
+
+  @UI.facet: [{
+
+                     purpose: #HEADER,
+                    type: #DATAPOINT_REFERENCE,
+                    label: 'IGCR Bond Header',
+                    position: 10,
+                    targetQualifier: 'price_data'
+                },
+
+                {
+                    purpose: #HEADER,
+                    type: #DATAPOINT_REFERENCE,
+                    label: 'Status',
+                    position: 20,
+                    targetQualifier: 'status'
+                },
+    {
+
+    id : 'Header',
+  purpose: #STANDARD,
+  type: #IDENTIFICATION_REFERENCE,
+  label: 'IGCR Bond Header',
+  position: 10
+   },
+   {
+    id : 'Item',
+  purpose: #STANDARD,
+  type: #LINEITEM_REFERENCE,
+  label: 'IGCR Bond Items',
+  position: 20,
+  targetElement: '_IGCRBOND_ITEM'
+   } ]
+
+  @UI.hidden: true
+  Id;
+
+  @UI: { lineItem:[{ position: 20 }],
+  identification: [{ position: 20 }],
+  selectionField: [{ position: 20 }] }
+  SystemNo;
+
+  @UI: { lineItem:[{ position: 30 }],
+  identification: [{ position: 30 }],
+  selectionField: [{ position: 30 }] }
+  FileNo;
+
+  @UI: { lineItem:[{ position: 40 }],
+  identification: [{ position: 40 }],
+  selectionField: [{ position: 40 }] }
+  BondNo;
+
+  @UI: { lineItem:[{ position: 50 }],
+  identification: [{ position: 50 }],
+  selectionField: [{ position: 50 }] }
+  BondDate;
+
+  @UI: { lineItem:[{ position: 60 }],
+  identification: [{ position: 60 }] }
+  @UI.dataPoint: { qualifier: 'price_data', title: 'Bond Amount' }
+  BondAmount;
+
+  //  @UI: { lineItem:[{ position: 70 }],
+  //  identification: [{ position: 70 }] }
+  //  BondCurrency;
+
+  @UI: { lineItem:[{ position: 80 }],
+  identification: [{ position: 80 }] }
+  ExRate;
+
+  @UI: { lineItem:[{ position: 90 }],
+  identification: [{ position: 90 }] }
+  BgPerct;
+
+  @UI: { lineItem:[{ position: 100 }],
+  identification: [{ position: 100 }] }
+//  @UI.dataPoint: { qualifier: 'price_data', title: 'Bond Amount' }
+  BgAmount;
+
+
+  //  @UI: { lineItem:[{ position: 110 }],
+  //  identification: [{ position: 110 }] }
+  //  BgCurrency;
+
+  @UI: { lineItem:[{ position: 120 }],
+  identification: [{ position: 120 }] }
+  BgPortCode;
+
+  @UI: { lineItem:[{ position: 130 }],
+  identification: [{ position: 130 }] }
+  BondExpDate;
+
+  @UI: { lineItem:[{ position: 140 }],
+  identification: [{ position: 140 }] }
+  AmendmentQty;
+
+  //  @UI.hidden: true
+  //  @UI: { lineItem:[{ position: 150 }],
+  //  identification: [{ position: 150 }] }
+  //  AmendmentQtyUnit;
+
+  @UI: { lineItem:[{ position: 160 }],
+  identification: [{ position: 160 }] }
+  AmendmentDate;
+
+  @UI: { lineItem:[{ position: 170,criticality: 'Criticality', importance: #HIGH }  ],
+  identification: [{ position: 170 }], selectionField: [{ position: 50 }] }
+  @UI.dataPoint: { title: 'Status', qualifier: 'status', criticality: 'Criticality' }
+  Status;
+
+  @UI: { lineItem:[{ position: 180 }],
+  identification: [{ position: 180 }] }
+  @UI.multiLineText: true
+  Remark1;
+
+  @UI: { lineItem: [{ position: 190 }],
+  identification:  [{ position: 190 }] }
+  @UI.multiLineText: true
+  user_input_tetx;
+
+  @UI.hidden: true
+  CreatedBy;
+  @UI.hidden: true
+  CreatedAt;
+  @UI.hidden: true
+  LastChangedBy;
+  @UI.hidden: true
+  LastChangedAt;
+  /* Associations */
+  //_IGCRBOND_ITEM;
+}

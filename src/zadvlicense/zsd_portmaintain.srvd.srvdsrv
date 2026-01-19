@@ -1,0 +1,4 @@
+@EndUserText.label: 'portmaintain'
+define service Zsd_portmaintain {
+  expose ZI_PORTMAINTAIN;
+}

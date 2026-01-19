@@ -1,0 +1,9 @@
+CLASS zbp_i_coo_fta_head DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zi_coo_fta_head.
+protected section.
+private section.
+ENDCLASS.
+
+
+
+CLASS ZBP_I_COO_FTA_HEAD IMPLEMENTATION.
+ENDCLASS.

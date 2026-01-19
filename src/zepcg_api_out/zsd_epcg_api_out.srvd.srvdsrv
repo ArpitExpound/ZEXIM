@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition For EPCG API'
+define service ZSD_EPCG_API_OUT {
+  expose ZC_EPCG_API_OUT;
+}

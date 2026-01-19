@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "GSTR2 Report",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "GSTR2 Report"
+  },
+  "ui5AppDetails": {
+    "appId": "zfigstrv2"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_4387D288C594E87A2F7C82B8E216CEF6400A9B54_TM",
+    "semanticObject": "zfigstrv2",
+    "action": "manage",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_4387D288C594E87A2F7C82B8E216CEF6400A9B54_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "GSTR2 Report"
+      }
+    }
+  ]
+}

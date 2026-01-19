@@ -1,0 +1,130 @@
+@Metadata.layer: #CUSTOMER
+@UI.headerInfo:{
+    typeName: 'Purchase Order List',
+    typeNamePlural: 'Purchase Order List',
+    title:{value: 'PurchaseOrder',label: 'Purchase Order'},
+    imageUrl: 'PicUrl'
+  }
+annotate entity zi_advlicpo_head with
+{
+  @UI.facet: [
+              {
+                   purpose: #HEADER,
+                   type: #DATAPOINT_REFERENCE,
+                   label: 'Material',
+                   position: 05,
+                   targetQualifier: 'Material'
+               },
+               {
+                   purpose: #HEADER,
+                   type: #DATAPOINT_REFERENCE,
+                   label: 'ProductName',
+                   position: 06,
+                   targetQualifier: 'ProductName'
+               },
+
+              {
+                   purpose: #HEADER,
+                   type: #DATAPOINT_REFERENCE,
+                   label: 'Quantity',
+                   position: 10,
+                   targetQualifier: 'orderquantity'
+               },
+
+               {
+                   purpose: #HEADER,
+                   type: #DATAPOINT_REFERENCE,
+                   label: 'Amount(INR)',
+                   position: 20,
+                   targetQualifier: 'poamtinr'
+               },
+               {
+                   purpose: #HEADER,
+                   type: #DATAPOINT_REFERENCE,
+                   label: 'Amount(USD)',
+                   position: 30,
+                   targetQualifier: 'poamtusd'
+               },
+
+
+  //               {  id : 'Header',
+  //                 purpose: #STANDARD,
+  //                 type: #IDENTIFICATION_REFERENCE,
+  //                 label: 'Purchase Order',
+  //                 position: 10 },
+              { id : 'Item',
+                purpose: #STANDARD,
+                type: #LINEITEM_REFERENCE,
+                label: 'Adv License',
+                position: 20,
+                targetElement: '_ADV_ITEM'},
+              { id : 'Item02',
+                purpose: #STANDARD,
+                type: #LINEITEM_REFERENCE,
+                label: 'IGCR Bond',
+                position: 30,
+                targetElement: '_igcr'},
+                { id : 'Item03',
+                purpose: #STANDARD,
+                type: #LINEITEM_REFERENCE,
+                label: 'EPCG',
+                position: 40,
+                targetElement: '_EPCG'},
+                { id : 'Item04',
+                purpose: #STANDARD,
+                type: #LINEITEM_REFERENCE,
+                label: 'RODTEP',
+                position: 50,
+                targetElement: '_RODTEP'},
+                { id : 'Item05',
+                purpose: #STANDARD,
+                type: #LINEITEM_REFERENCE,
+                label: 'COO/FTA',
+                position: 60,
+                targetElement: '_COO'}]
+
+  @UI.hidden: true
+
+  Headid;
+  //@UI.selectionField: [{ position: 10 }]
+  @UI.selectionField: [{ position: 10 }]
+  @UI.lineItem: [{ position: 10 , importance: #HIGH  }]
+//  { type: #FOR_ACTION, label: 'copy', dataAction: 'copy', invocationGrouping: #CHANGE_SET   }]
+
+  PurchaseOrder;
+  @UI.lineItem: [{ position: 15 , importance: #HIGH  },
+  { type: #FOR_ACTION, label: 'Submit', dataAction: 'submit' }]
+  PurchaseOrderItem;
+  @UI: { lineItem:[{ position: 20 }],
+  identification: [{ position: 20  } ]}
+
+  @UI.selectionField: [{ position: 20 }]
+  @UI.dataPoint: { qualifier: 'Material', title: 'Material' }
+  Material;
+  @UI: { lineItem:[{ position: 25 }],
+  identification: [{ position: 25  } ]}
+  @UI.dataPoint: { qualifier: 'ProductName', title: 'Description' }
+  ProductName;
+
+  @UI: { lineItem:[{ position: 30 }],
+  identification: [{ position: 30  } ]}
+  @UI.dataPoint: { qualifier: 'orderquantity', title: 'Order Quantity' }
+  orderquantity;
+
+  @UI: { lineItem:[{ position: 50 }],
+  identification: [{ position: 50 }]}
+  @UI.dataPoint: { qualifier: 'poamtinr', title: 'Amount(INR)' }
+  poamtinr;
+  @UI: { lineItem:[{ position: 60 }],
+  identification: [{ position: 60 }]}
+  @UI.dataPoint: { qualifier: 'poamtusd', title: 'Amount(USD)' }
+  poamtusd;
+  //    @UI: { lineItem:[{ position: 70 }]}
+  //    refpo;
+      @UI: { lineItem:[{ position: 05 }]}
+      PicUrl;
+
+  /* Associations */
+  //    _ADV_ITEM;
+
+}

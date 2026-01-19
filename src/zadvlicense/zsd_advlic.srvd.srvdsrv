@@ -1,0 +1,5 @@
+@EndUserText.label: 'ADVANCE'
+define service ZSD_ADVLIC {
+  expose zc_advlic_head as ADVLIC_HEAD;
+  expose zC_advlic_ITEM as ADVLIC_ITEM;
+}

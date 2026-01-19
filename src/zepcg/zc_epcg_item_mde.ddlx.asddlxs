@@ -1,0 +1,105 @@
+@Metadata.layer: #CORE
+
+@UI: {
+  headerInfo: { typeName: 'EPCG Items',
+                typeNamePlural: 'EPCG Items',
+  title:{ value: 'Matnr' }, description:{ value: 'Maktx' } } }
+annotate entity ZC_EPCG_ITEM with
+{
+
+  @UI.facet: [{  id : 'Item',
+   purpose: #STANDARD,
+
+   type: #IDENTIFICATION_REFERENCE,
+   label: 'EPCG Item',
+   position: 10
+    }]
+
+  @UI.hidden: true
+  Itemid;
+
+  @UI.hidden: true
+  @UI: { lineItem: [{ position: 10 }],
+  identification:  [{ position: 10 }],
+  selectionField:  [{ position: 10 }] }
+  HeaderId;
+
+  @UI.hidden: true
+  @UI: { lineItem: [{ position: 11 ,importance: #HIGH  }],
+  identification:  [{ position: 11 }],
+  selectionField:  [{ position: 11 }] }
+  LineItemID;
+
+  @UI: { lineItem:[{ position: 12,importance: #HIGH }],
+  identification:  [{ position: 12 }],
+  selectionField:  [{ position: 12 }] }
+  auto_number;
+
+  @UI: { lineItem:[{ position: 20,importance: #HIGH }],
+  identification: [{ position: 20 }], selectionField: [{ position: 20 }] }
+  Type;
+
+  @UI: { lineItem:[{ position: 30,importance: #HIGH }],
+  identification:  [{ position: 30 }],
+  selectionField:  [{ position: 30 }] }
+  Matnr;
+
+  @UI.hidden: true
+  @UI: { lineItem:[{ position: 31,importance: #HIGH }],
+  identification:  [{ position: 31 }],
+  selectionField:  [{ position: 31 }] }
+  Maktx;
+  @UI: { lineItem:[{ position: 40,importance: #HIGH }],
+  identification:  [{ position: 40 }],
+  selectionField:  [{ position: 40 }] }
+  Quatity;
+  //  @UI: {
+  //  identification:  [{ position: 50 }],
+  //  selectionField:  [{ position: 50 }] }
+  //  Baseunit;
+
+  @Consumption.valueHelpDefinition: [{ entity: { name:'I_AE_CnsmpnTaxCtrlCode', element: 'ConsumptionTaxCtrlCode'   } }]
+  @UI: { lineItem:[{ position: 60,importance: #HIGH }],
+  identification:  [{ position: 60 }],
+  selectionField:  [{ position: 60 }] }
+  HsnCode;
+  @UI: { lineItem:[{ position: 70,importance: #HIGH }],
+  identification:  [{ position: 70 }],
+  selectionField:  [{ position: 70 }] }
+  DutySaved;
+  //  @UI: {
+  //  identification:  [{ position: 80 }],
+  //  selectionField:  [{ position: 80 }] }
+  //  DutySavedCurr;
+  @UI: { lineItem:[{ position: 90,importance: #HIGH }],
+  identification:  [{ position: 90 }],
+  selectionField:  [{ position: 90 }] }
+  CertificateNo;
+  @UI: { lineItem:[{ position: 100,importance: #HIGH }],
+  identification:  [{ position: 100 }],
+  selectionField:  [{ position: 100 }] }
+  CertificateDate;
+  @UI: { lineItem:[{ position: 110,importance: #HIGH }],
+  identification:  [{ position: 110 }],
+  selectionField:  [{ position: 110 }] }
+  @UI.multiLineText: true
+  Remark2;
+
+  @UI: { lineItem:[{ position: 120,importance: #HIGH }],
+  identification:  [{ position: 120 }],
+  selectionField:  [{ position: 120 }] }
+  @UI.multiLineText: true
+  user_input_tetx;
+
+  @UI.hidden: true
+  CreatedBy;
+  @UI.hidden: true
+  CreatedAt;
+  @UI.hidden: true
+  LastChangedBy;
+  @UI.hidden: true
+  LastChangedAt;
+  /* Associations */
+  //  _EPCG_HEAD;
+
+}

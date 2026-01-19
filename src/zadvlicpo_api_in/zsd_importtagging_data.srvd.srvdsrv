@@ -1,0 +1,4 @@
+@EndUserText.label: 'IMPORT Tagging data'
+define service ZSD_IMPORTTAGGING_DATA {
+  expose ZC_IMPORTTAGGIGN_DATA;
+}

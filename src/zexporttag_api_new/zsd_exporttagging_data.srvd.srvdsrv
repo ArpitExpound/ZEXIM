@@ -1,0 +1,4 @@
+@EndUserText.label: 'Export Tagging Data'
+define service ZSD_EXPORTTAGGING_DATA {
+  expose ZC_EXPORTTAGGING_DATA;
+}

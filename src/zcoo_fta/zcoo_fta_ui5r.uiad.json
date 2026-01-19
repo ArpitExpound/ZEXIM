@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "COO FTA License",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "COO FTA License"
+  },
+  "ui5AppDetails": {
+    "appId": "coofta.zcoofta"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_AA6EAD9426D3C3CDE636E6B758E74D036BB57F0D_TM",
+    "semanticObject": "ZCOO_FTA",
+    "action": "MAINTAIN",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_AA6EAD9426D3C3CDE636E6B758E74D036BB57F0D_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "COO FTA License"
+      }
+    }
+  ]
+}

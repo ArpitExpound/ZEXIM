@@ -1,0 +1,64 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: { typeName: 'EPCG',
+                typeNamePlural: 'EPCG'}}
+annotate entity zi_inv_epcg with
+{
+  @UI.facet: [{  id : 'Item02',
+  purpose: #STANDARD,
+  type: #IDENTIFICATION_REFERENCE,
+  label: 'EPCG',
+  position: 30
+  }]
+
+  @UI.hidden: true
+  Itemid;
+  @UI.hidden: true
+  @UI: { lineItem: [{ position: 10 }],
+  identification:  [{ position: 10 }],
+  selectionField:  [{ position: 10 }] }
+  Headid;
+  //    @UI: { lineItem: [{ position: 20 }],
+  //  identification:  [{ position: 20 }] }
+  //    Invunit;
+  @UI: { lineItem: [{ position: 30 }],
+  identification:  [{ position: 30 }] }
+  Invqty;
+  //    @UI: { lineItem: [{ position: 20 }],
+  //  identification:  [{ position: 40 }] }
+  //    Invcurr;
+  @UI: { lineItem: [{ position: 50 }],
+  identification:  [{ position: 50 }] }
+  Invamt;
+  @UI: { lineItem: [{ position: 60 }],
+  identification:  [{ position: 60 }] }
+  AdvNo;
+  @UI: { lineItem: [{ position: 70 }],
+  identification:  [{ position: 70 }] }
+  Matnr1;
+  //    @UI: { lineItem: [{ position: 20 }],
+  //  identification:  [{ position: 70 }] }
+  //    Advunit;
+  @UI: { lineItem: [{ position: 80 }],
+  identification:  [{ position: 80 }] }
+  Advqty;
+  //    @UI: { lineItem: [{ position: 20 }],
+  //  identification:  [{ position: 90 }] }
+  //    Advcurr;
+  @UI.hidden: true
+  @UI: { lineItem: [{ position: 100 }],
+  identification:  [{ position: 100 }] }
+  Advamt;
+  @UI: { lineItem: [{ position: 110 }],
+  identification:  [{ position: 110 }] }
+  InvAmtfc;
+
+  @UI: { lineItem: [{ position: 120 }],
+  identification:  [{ position: 120 }] }
+  invamt_inr;
+  //  @UI: { lineItem: [{ position: 130 }],
+  //  identification:  [{ position: 130 }] }
+  //  invamt_inrc;
+  /* Associations */
+  //    _ADV_HEAD;
+}

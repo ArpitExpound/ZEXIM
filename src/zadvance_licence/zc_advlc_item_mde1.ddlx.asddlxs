@@ -1,0 +1,106 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: { typeName: 'Adv License Item',
+                typeNamePlural: 'Adv License Item'}}
+@UI.presentationVariant: [{ sortOrder: [{by: 'zcategory' , direction: #DESC}] }]
+annotate entity ZC_advlic_ITEM1 with
+{
+
+  @UI.facet: [{  id : 'Item',
+  purpose: #STANDARD,
+  type: #IDENTIFICATION_REFERENCE,
+  label: 'Adv License Item',
+  position: 10
+   }]
+
+  @UI.hidden: true
+  Itemid;
+
+  @UI: { lineItem: [{ position: 09 }],
+  identification:  [{ position: 09 }] }
+  auto_number;
+
+  @UI.hidden: true
+  @UI: { lineItem: [{ position: 10 }],
+  identification:  [{ position: 10 }],
+  selectionField:  [{ position: 10 }] }
+  Headid;
+
+  @UI.hidden: true
+  @UI: { lineItem: [{ position: 11 }],
+  identification:  [{ position: 11 }] }
+  Impitem;
+
+  @UI.hidden: true
+  @UI: { lineItem: [{ position: 12 }],
+  identification:  [{ position: 12 }] }
+  productname;
+
+  @UI: { lineItem: [{ position: 20 }],
+  identification:  [{ position: 20 }] }
+
+  zcategory; //Added by rutikk 27.01.2025
+
+  @UI: { lineItem: [{ position: 21 }],
+  identification:  [{ position: 21 }] }
+  matnr;
+
+  @UI.hidden: true
+  @UI: { lineItem: [{ position: 30 }],
+  identification:  [{ position: 30 }] }
+  ImpitemLicno;
+
+  @UI: { lineItem: [{ position: 50 }],
+  identification:  [{ position: 50 }] }
+  Iquatity;
+  @UI: { lineItem: [{ position: 60 }],
+  identification:  [{ position: 60 }] }
+  IhnsCode;
+
+  @UI.hidden: true
+  @UI: { lineItem: [{ position: 61 }],
+  identification:  [{ position: 61 }] }
+  ihns_desc;
+
+
+  @UI: { lineItem: [{ position: 70 }],
+    identification:  [{ position: 70 }] }
+  ImpAmount;
+
+  @UI: { lineItem: [{ position: 80 }],
+  identification:  [{ position: 80 }] }
+  impinr_amount;
+
+
+  @UI: { lineItem: [{ position: 90 }],
+  identification:  [{ position: 90 }] }
+  ImpamdAmount;
+
+  @UI: { lineItem: [{ position: 100 }],
+  identification:  [{ position: 100 }] }
+  impinramd_amount;
+
+  @UI: { lineItem: [{ position: 160 }],
+  identification:  [{ position: 160 }] }
+  exem_material_r;
+  @UI: { lineItem: [{ position: 170 }],
+  identification:  [{ position: 170 }] }
+  @UI.multiLineText: true
+  Remark2;
+
+  @UI: { lineItem: [{ position: 180 }],
+  identification:  [{ position: 180 }] }
+  @UI.multiLineText: true
+  user_input;
+
+  @UI.hidden: true
+  CreatedBy;
+  @UI.hidden: true
+  CreatedAt;
+  @UI.hidden: true
+  LastChangedBy;
+  @UI.hidden: true
+  LastChangedAt;
+
+
+}

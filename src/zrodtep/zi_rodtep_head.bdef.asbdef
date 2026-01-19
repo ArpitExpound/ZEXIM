@@ -1,0 +1,42 @@
+managed implementation in class zbp_i_rodtep_head unique;
+strict ( 1 );
+
+define behavior for ZI_RODTEP_HEAD //alias <alias_name>
+persistent table ztt_rodtep_head ##UNMAPPED_FIELD
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  field ( numbering : managed, readonly ) Headid;
+  field ( mandatory : create ) RodtepEcsno;
+  determination numberrange on save { create; }
+  field ( readonly ) systemno;
+
+  validation port on save { field PortReg; create; update; }
+
+  mapping for ztt_rodtep_head
+    {
+      Headid           = headid;
+      SystemNo         = system_no;
+      RodtepEcsno      = rodtep_ecsno;
+      RodtepIssuedt    = rodtep_issuedt;
+      ValidtyDt        = validty_dt;
+      LcifCurr         = lcif_curr;
+      AmtInr           = amt_inr;
+      PortReg          = port_reg;
+      NoShpbill        = no_shpbill;
+      ShpbillYear      = shpbill_year;
+      ShipbillRealstat = shipbill_realstat;
+      Status           = status;
+      Remark1          = remark_1;
+      CreatedBy        = created_by;
+      CreatedAt        = created_at;
+      LastChangedBy    = last_changed_by;
+      LastChangedAt    = last_changed_at;
+      user_input_tetx  = user_input_tetx;
+    }
+
+}

@@ -1,0 +1,87 @@
+managed implementation in class zbp_i_coo_fta_head unique;
+strict ( 1 );
+
+define behavior for zi_coo_fta_head alias COO_FTA_HEAD
+persistent table zcoo_fta_head
+
+
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  field ( numbering : managed, readonly ) Id;
+  field ( mandatory : create ) type;
+  field ( readonly ) SystemNo;
+  determination numberrange on save { create; }
+
+  association coo_fta_item { create; }
+
+
+  mapping for zcoo_fta_head
+    {
+      Id              = Id;
+      Type            = type;
+      SystemNo        = system_no;
+      FtaCerNo        = fta_cer_no;
+      FtaCerDat       = fta_cer_dat;
+      SuppCode        = supp_code;
+      SuppName        = supp_name;
+      SuppCountry     = supp_country;
+      CustCode        = cust_code;
+      CustName        = cust_name;
+      CustCountry     = cust_country;
+      DutySaveInr     = duty_save_inr;
+      DutySaveCurr    = duty_save_curr;
+      DutySavePer     = duty_save_per;
+      Status          = status;
+      Remark1         = remark_1;
+      CreatedBy       = created_by;
+      CreatedAt       = created_at;
+      LastChangedBy   = last_changed_by;
+      LastChangedAt   = last_changed_at;
+      user_input_tetx = user_input_tetx;
+    }
+}
+
+
+
+
+define behavior for zi_coo_fta_item alias coo_fta_item
+persistent table zcoo_fta_item
+lock dependent by coo_fta_head
+authorization dependent by coo_fta_head
+etag master Lastchangedat
+{
+  update;
+  delete;
+  field ( numbering : managed ) Itemid;
+  field ( readonly : update ) HeaderId;
+  field ( mandatory : create ) HeaderId, Product;
+  field ( readonly : update ) Type;
+  field ( mandatory : create ) Type;
+
+
+  association coo_fta_head;
+
+
+  mapping for zcoo_fta_item
+    {
+      Itemid          = itemid;
+      HeaderId        = header_id;
+      Type            = type;
+      Product         = product;
+      Quantity        = quantity;
+      Baseunit        = baseunit;
+      HsnCode         = hsn_code;
+      Remark2         = remark_2;
+      CreatedBy       = created_by;
+      CreatedAt       = created_at;
+      LastChangedBy   = last_changed_by;
+      LastChangedAt   = last_changed_at;
+      user_input_tetx = user_input_tetx;
+    }
+
+}

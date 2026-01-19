@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition For Port Master'
+define service ZSD_PORTMASTER {
+  expose ZC_PORTMASTER;
+}

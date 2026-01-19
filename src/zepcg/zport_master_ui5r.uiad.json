@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Port Master",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Port Master"
+  },
+  "ui5AppDetails": {
+    "appId": "zportmaster"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_321E42BCFA3C8C9B6FE0CA10A02F7602E0787ACA_TM",
+    "semanticObject": "zport_master",
+    "action": "Maintain",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_321E42BCFA3C8C9B6FE0CA10A02F7602E0787ACA_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Port Master"
+      }
+    }
+  ]
+}

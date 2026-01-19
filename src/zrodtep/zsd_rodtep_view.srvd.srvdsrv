@@ -1,0 +1,4 @@
+@EndUserText.label: 'SERVICE DEF FOR RODTEP HEADER TABLE'
+define service ZSD_RODTEP_VIEW {
+  expose ZC_RODTEP_HEADER as RODTEP_HEAD;
+}

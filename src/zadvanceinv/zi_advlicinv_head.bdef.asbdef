@@ -1,0 +1,58 @@
+projection;
+strict ( 1 );
+
+define behavior for zi_advlicinv_head //alias <alias_name>
+{
+
+  //  use create;
+  use update;
+  //  use delete;
+  //  use action Submit;
+  use action Submit1;
+  use action Unsubmit;
+
+  use association _ADV_ITEM { create; }
+  use association _COO { create; }
+  use association _DDB { create; }
+  use association _EPCG { create; }
+  use association _RODTEP { create; }
+}
+
+define behavior for zi_inv_adc //alias <alias_name>
+{
+  use update;
+  use delete;
+  use association _ADV_HEAD;
+}
+
+define behavior for zi_inv_coo //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use association _ADV_HEAD;
+}
+
+define behavior for zi_inv_ddb //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use association _ADV_HEAD;
+}
+
+define behavior for zi_inv_epcg //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use association _ADV_HEAD;
+}
+
+define behavior for zi_inv_rodtep //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use association _ADV_HEAD;
+}

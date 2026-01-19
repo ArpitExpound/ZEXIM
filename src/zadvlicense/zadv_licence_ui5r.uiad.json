@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Advance Licence",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Advance Licence"
+  },
+  "ui5AppDetails": {
+    "appId": "zadvlicence"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_4A41D0AFB114DB022971101B61EC2B86119FEACE_TM",
+    "semanticObject": "zadv_licence",
+    "action": "Maintain",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_4A41D0AFB114DB022971101B61EC2B86119FEACE_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Advance Licence"
+      }
+    }
+  ]
+}

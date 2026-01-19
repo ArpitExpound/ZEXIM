@@ -1,0 +1,199 @@
+managed implementation in class zbp_r_advlicpo_head04 unique;
+strict ( 1 );
+
+define behavior for ZR_ADVLICPO_HEAD //alias <alias_name>
+persistent table ztt_advpo_head
+lock master
+authorization master ( instance, global )
+with additional save
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  //  action submit;
+
+  //action ( features : instance ) GetData result [1] $self;
+
+  //  action ( features : instance ) submit1 result [1] $self;
+
+  action ( features : instance ) copy result [1] $self;
+
+  determination numberrange on save { create; }
+
+  //field ( numbering : managed, readonly ) Headid;
+  field ( readonly ) purchaseorder, purchaseorderitem, Orderquantity, Poamtinr, Poamtusd;
+  association _ADV_ITEM { create; }
+  association _igcr { create; }
+  association _EPCG { create; }
+  association _RODTEP { create; }
+  association _COO { create; }
+
+  mapping for ztt_advpo_head
+    {
+      Headid            = headid;
+      Purchaseorder     = purchaseorder;
+      PurchaseOrderItem = purchaseorderitem;
+      Material          = material;
+      Orderquantityunit = orderquantityunit;
+      Orderquantity     = orderquantity;
+      Documentcurrency  = documentcurrency;
+      Poamtinr          = poamtinr;
+      Poamtusd          = poamtusd;
+      refpo             = refpo;
+    }
+}
+
+define behavior for ZR_ADVLICPO_ADC alias _ADV_ITEM
+persistent table ztt_advpo_adc
+lock dependent by _ADV_HEAD
+authorization dependent by _ADV_HEAD
+//etag master <field_name>
+{
+  update;
+  delete;
+  field ( numbering : managed, readonly ) Itemid;
+  field ( readonly ) purchaseorder, purchaseorderitem;
+  association _ADV_HEAD;
+
+  validation AdvNo on save { field AdvNo; create; update; }
+  mapping for ztt_advpo_adc
+    {
+      Itemid            = itemid;
+      purchaseorder     = purchaseorder;
+      PurchaseOrderItem = purchaseorderitem;
+      Headid            = headid;
+      Invunit           = invunit;
+      Invqty            = invqty;
+      Invcurr           = invcurr;
+      Invamt            = invamt;
+      AdvNo             = adv_no;
+      Advunit           = advunit;
+      Advqty            = advqty;
+      Advcurr           = advcurr;
+      Advamt            = advamt;
+      Advcurr_usd       = advcurr_usd;
+      Advamt_usd        = advamt_usd;
+      material2         = material2;
+    }
+}
+
+define behavior for zr_igcr_bond alias _igcr
+persistent table ztt_igcr_bond
+lock dependent by _ADV_HEAD
+authorization dependent by _ADV_HEAD
+//etag master <field_name>
+{
+  update;
+  delete;
+  field ( numbering : managed, readonly ) Itemid;
+  field ( readonly ) purchaseorder, purchaseorderitem;
+  association _ADV_HEAD;
+  mapping for ztt_igcr_bond
+    {
+      Itemid            = itemid;
+      purchaseorder     = purchaseorder;
+      PurchaseOrderItem = purchaseorderitem;
+      Headid            = headid;
+      Invunit           = invunit;
+      Invqty            = invqty;
+      Invcurr           = invcurr;
+      Invamt            = invamt;
+      AdvNo             = adv_no;
+      Advunit           = advunit;
+      Advqty            = advqty;
+      Advcurr           = advcurr;
+      Advamt            = advamt;
+      material          = product;
+    }
+}
+
+
+define behavior for ZR_EPCG alias _EPCG
+persistent table ztt_epcg
+lock dependent by _ADV_HEAD
+authorization dependent by _ADV_HEAD
+//etag master <field_name>
+{
+  update;
+  delete;
+  field ( numbering : managed, readonly ) Itemid;
+  field ( readonly ) purchaseorder, purchaseorderitem;
+  association _ADV_HEAD;
+  mapping for ztt_epcg
+    {
+      Itemid            = itemid;
+      purchaseorder     = purchaseorder;
+      PurchaseOrderItem = purchaseorderitem;
+      Headid            = headid;
+      Invunit           = invunit;
+      Invqty            = invqty;
+      Invcurr           = invcurr;
+      Invamt            = invamt;
+      AdvNo             = adv_no;
+      Advunit           = advunit;
+      Advqty            = advqty;
+      Advcurr           = advcurr;
+      Advamt            = advamt;
+      material          = material;
+    }
+}
+
+define behavior for zr_RODTEP alias _RODTEP
+persistent table ztt_rodtep
+lock dependent by _ADV_HEAD
+authorization dependent by _ADV_HEAD
+//etag master <field_name>
+{
+  update;
+  delete;
+  field ( numbering : managed, readonly ) Itemid;
+  field ( readonly ) purchaseorder, purchaseorderitem;
+  association _ADV_HEAD;
+  mapping for ztt_rodtep
+    {
+      Itemid            = itemid;
+      purchaseorder     = purchaseorder;
+      PurchaseOrderItem = purchaseorderitem;
+      Headid            = headid;
+      Invunit           = invunit;
+      Invqty            = invqty;
+      Invcurr           = invcurr;
+      Invamt            = invamt;
+      AdvNo             = adv_no;
+      Advunit           = advunit;
+      Advqty            = advqty;
+      Advcurr           = advcurr;
+      Advamt            = advamt;
+    }
+}
+
+define behavior for zr_coo alias _COO
+persistent table ztt_coo
+lock dependent by _ADV_HEAD
+authorization dependent by _ADV_HEAD
+//etag master <field_name>
+{
+  update;
+  delete;
+  field ( numbering : managed, readonly ) Itemid;
+  field ( readonly ) purchaseorder, purchaseorderitem;
+  association _ADV_HEAD;
+  mapping for ztt_coo
+    {
+      Itemid            = itemid;
+      purchaseorder     = purchaseorder;
+      PurchaseOrderItem = purchaseorderitem;
+      Headid            = headid;
+      Invunit           = invunit;
+      Invqty            = invqty;
+      Invcurr           = invcurr;
+      Invamt            = invamt;
+      AdvNo             = adv_no;
+      Advunit           = advunit;
+      Advqty            = advqty;
+      Advcurr           = advcurr;
+      Advamt            = advamt;
+      material          = material;
+    }
+}

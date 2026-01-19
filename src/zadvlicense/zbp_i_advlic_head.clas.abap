@@ -1,0 +1,9 @@
+CLASS zbp_i_advlic_head DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zi_advlic_head.
+protected section.
+private section.
+ENDCLASS.
+
+
+
+CLASS ZBP_I_ADVLIC_HEAD IMPLEMENTATION.
+ENDCLASS.

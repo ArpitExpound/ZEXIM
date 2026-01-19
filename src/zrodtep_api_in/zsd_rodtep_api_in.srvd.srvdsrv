@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition For RODTEP API'
+define service ZSD_RODTEP_API_IN {
+  expose ZC_RODTEP_API_IN;
+}

@@ -1,0 +1,95 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'RODTEP DATA',
+    typeNamePlural: 'RODTEP DATA',
+    title:{ value: 'SystemNo' }
+  }
+annotate entity ZC_RODTEP_HEADER with
+{
+  @UI.facet: [
+//                {
+//                     purpose: #HEADER,
+//                     type: #DATAPOINT_REFERENCE,
+//                     label: 'RODTEP',
+//                     position: 10,
+//                     targetQualifier: 'price_data'
+//                 },
+//
+//                 {
+//                     purpose: #HEADER,
+//                     type: #DATAPOINT_REFERENCE,
+//                     label: 'Status',
+//                     position: 20,
+//                     targetQualifier: 'status'
+//                 },
+
+
+                {  id : 'Header',
+                  purpose: #STANDARD,
+                  type: #IDENTIFICATION_REFERENCE,
+                  label: 'RODTEP',
+                  position: 10 }]
+
+
+  @UI.hidden: true
+  Headid;
+  @UI: { lineItem:[{ position: 10 }],
+  identification: [{ position: 10 }],
+  selectionField: [{ position: 10 }] }
+  SystemNo;
+  @UI: { lineItem:[{ position: 20 }],
+  identification: [{ position: 20 }],
+  selectionField: [{ position: 20 }] }
+  RodtepEcsno;
+  @UI: { lineItem:[{ position: 30 }],
+  identification: [{ position: 30 }],
+  selectionField: [{ position: 30 }] }
+  RodtepIssuedt;
+  @UI: { lineItem:[{ position: 40 }],
+  identification: [{ position: 40 }],
+  selectionField: [{ position: 40 }] }
+  ValidtyDt;
+  @UI: { lineItem:[{ position: 50 }],
+  identification: [{ position: 50 }] }
+  LcifCurr;
+  @UI: { lineItem:[{ position: 60 }],
+  identification: [{ position: 60 }] }
+  AmtInr;
+  @UI: { lineItem:[{ position: 70 }],
+  identification: [{ position: 70 }] }
+  PortReg;
+  @UI: { lineItem:[{ position: 80 }],
+  identification: [{ position: 80 }] }
+  NoShpbill;
+  @UI: { lineItem:[{ position: 90 }],
+  identification: [{ position: 90 }] }
+  ShpbillYear;
+  @UI: { lineItem:[{ position: 100 }],
+  identification: [{ position: 100 }] }
+  ShipbillRealstat;
+  @UI: { lineItem:[{ position: 270, criticality: 'Criticality', importance: #HIGH }],
+  identification: [{ position: 270 }],
+  selectionField: [{ position: 50 }] }
+  @UI.dataPoint: { title: 'Status', qualifier: 'status', criticality: 'Criticality' }
+  Status;
+  @UI: { lineItem:[{ position: 280 }],
+  identification: [{ position: 280 }]
+   }
+  @UI.multiLineText: true
+  Remark1;
+
+  @UI: { lineItem:[{ position: 290 }],
+  identification: [{ position: 290 }]
+   }
+  @UI.multiLineText: true
+  user_input_tetx;
+  
+  @UI.hidden: true
+  CreatedBy;
+  @UI.hidden: true
+  CreatedAt;
+  @UI.hidden: true
+  LastChangedBy;
+  @UI.hidden: true
+  LastChangedAt;
+}

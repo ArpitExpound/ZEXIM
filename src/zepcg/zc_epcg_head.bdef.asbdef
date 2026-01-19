@@ -1,0 +1,19 @@
+projection;
+strict ( 1 );
+
+define behavior for ZC_EPCG_HEAD //alias <alias_name>
+{
+  use create;
+  use update;
+  use delete;
+
+  use association _EPCG_ITEM { create; }
+}
+
+define behavior for ZC_EPCG_ITEM //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use association _EPCG_HEAD;
+}

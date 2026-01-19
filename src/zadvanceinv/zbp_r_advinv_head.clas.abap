@@ -1,0 +1,8 @@
+CLASS zbp_r_advinv_head DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zr_advinv_head.
+CLASS-DATA : it_final type table of ztt_advinv_head.
+ENDCLASS.
+
+
+
+CLASS ZBP_R_ADVINV_HEAD IMPLEMENTATION.
+ENDCLASS.

@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition For Mapping PO API'
+define service ZSD_ADVLICENSEPO_API_IN {
+  expose ZC_ADVLICENSEPO_API_IN;
+}

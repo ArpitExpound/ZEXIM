@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Definition for IGCRBOND'
+define service ZSD_IGCRBOND {
+  expose ZC_IGCRBOND_HEAD as IGCRBOND_HEAD;
+  expose ZC_IGCRBOND_ITEM as IGCRBOND_ITEM;
+}

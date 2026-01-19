@@ -1,0 +1,230 @@
+managed implementation in class zbp_r_advinv_head unique;
+strict ( 1 );
+
+define behavior for ZR_ADVINV_HEAD alias _ADV_HEAD
+persistent table ztt_advinv_head
+lock master
+authorization master ( instance, global )
+with additional save
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+
+  action submit1;
+
+  action ( features : instance ) Submit result [1] $self;
+  action ( features : instance ) Unsubmit result [1] $self;
+
+  determination numberrange on save { create; }
+  //field ( numbering : managed, readonly ) Headid;
+  field ( readonly ) BillingDocument, BillingDocumentItem, BillingAmount, BillingAmountInr, BillingQuantity;
+  association _ADV_ITEM { create; }  //(authorization : update)
+  association _COO { create; }
+  association _DDB { create; }
+  association _EPCG { create; }
+  association _RODTEP { create; }
+
+  mapping for ztt_advinv_head
+    {
+      Headid                = headid;
+      BillingDocument       = invoice_no;
+      BillingDocumentItem   = invoice_item;
+      BillingQuantity       = orderquantity;
+      BillingQuantityUnit   = orderquantityunit;
+      BillingAmount         = invamtusd;
+      BillingAmountInr      = invamtinr;
+      //     status1               = status1;
+      status                = status;
+      invamtinrcurrency     = invamtinrcurrency;
+      BillingAmountCurrency = documentcurrency;
+    }
+}
+
+define behavior for ZR_INV_ADC alias _ADV_ITEM
+persistent table ztt_inv_adv
+lock dependent by _ADV_HEAD
+authorization dependent by _ADV_HEAD
+//etag master <field_name>
+{
+  update;
+  delete;
+
+  determination SetDefaultValues on modify { create; update; } //field invqty, invunit, invamt, invcurr, advunit, advqty; }
+
+  field ( numbering : managed, readonly ) Itemid;
+  field ( readonly ) invoiceno, invoiceitem;
+  association _ADV_HEAD;
+
+  mapping for ztt_inv_adv
+    {
+      Itemid      = itemid;
+      invoiceno   = invoice_no;
+      invoiceitem = invoice_item;
+      Headid      = headid;
+      Matnr       = matnr;
+      Matnr1      = matnr1;
+      Invunit     = invunit;
+      Invqty      = invqty;
+      Invcurr     = invcurr;
+      Invamt      = invamt;
+      AdvNo       = adv_no;
+      Advunit     = advunit;
+      Advqty      = advqty;
+      Advcurr     = advcurr;
+      Advamt      = advamt;
+      InvAmtfc    = invamtfc;
+      InvCurrFc   = invcurrfc;
+    }
+}
+
+define behavior for ZR_INV_EPCG alias _EPCG
+persistent table ztt_inv_epcg
+lock dependent by _ADV_HEAD
+authorization dependent by _ADV_HEAD
+//etag master <field_name>
+{
+  update;
+  delete;
+
+  determination SetDefaultValues_EPCG on modify { create; update; } //field invqty, invunit, invamt, invcurr; }
+
+  field ( numbering : managed, readonly ) Itemid;
+  field ( readonly ) invoiceno, invoiceitem;
+  association _ADV_HEAD;
+  mapping for ztt_inv_epcg
+    {
+      Itemid      = itemid;
+      invoiceno   = invoice_no;
+      invoiceitem = invoice_item;
+      Headid      = headid;
+      matnr       = matnr;
+      Matnr1      = matnr1;
+      Invunit     = invunit;
+      Invqty      = invqty;
+      Invcurr     = invcurr;
+      Invamt      = invamt;
+      AdvNo       = adv_no;
+      Advunit     = advunit;
+      Advqty      = advqty;
+      Advcurr     = advcurr;
+      Advamt      = advamt;
+      InvAmtfc    = invamtfc;
+      InvCurrFc   = invcurrfc;
+      invamt_inr  = invamt_inr;
+      invamt_inrc = invamt_inrc;
+    }
+}
+
+
+define behavior for ZR_INV_COO alias _COO
+persistent table ztt_inv_coo
+lock dependent by _ADV_HEAD
+authorization dependent by _ADV_HEAD
+//etag master <field_name>
+{
+  update;
+  delete;
+
+  determination SetDefaultValues_COO on modify { create; update; } //field invqty, invunit, invamt, invcurr; }
+
+  field ( numbering : managed, readonly ) Itemid;
+  field ( readonly ) invoiceno, invoiceitem;
+  association _ADV_HEAD;
+  mapping for ztt_inv_coo
+    {
+      Itemid      = itemid;
+      invoiceno   = invoice_no;
+      invoiceitem = invoice_item;
+      Headid      = headid;
+      matnr       = matnr;
+      Invunit     = invunit;
+      Invqty      = invqty;
+      Invcurr     = invcurr;
+      Invamt      = invamt;
+      AdvNo       = adv_no;
+      Advunit     = advunit;
+      Advqty      = advqty;
+      Advcurr     = advcurr;
+      Advamt      = advamt;
+      country     = land1;
+    }
+}
+
+define behavior for ZR_INV_DDB alias _DDB
+persistent table ztt_inv_ddb
+lock dependent by _ADV_HEAD
+authorization dependent by _ADV_HEAD
+//etag master <field_name>
+{
+  update;
+  delete;
+
+  determination SetDefaultValues_DDB on modify { create; update; } //field invqty, invunit, invamt, invcurr; }
+
+  field ( numbering : managed, readonly ) Itemid;
+  field ( readonly ) invoiceno, invoiceitem;
+  association _ADV_HEAD;
+  mapping for ztt_inv_ddb
+    {
+      Itemid      = itemid;
+      invoiceno   = invoice_no;
+      invoiceitem = invoice_item;
+      Headid      = headid;
+      matnr       = matnr;
+      Matnr1      = matnr1;
+      Invunit     = invunit;
+      Invqty      = invqty;
+      Invcurr     = invcurr;
+      Invamt      = invamt;
+      AdvNo       = adv_no;
+      Advunit     = advunit;
+      Advqty      = advqty;
+      Advcurr     = advcurr;
+      Advamt      = advamt;
+      fobamt      = fobamt;
+      fobamt_curr = fobamt_curr;
+      ddb_rate    = ddb_rate;
+      ddb_value   = ddb_value;
+      ddb_valc    = ddb_valc;
+    }
+}
+
+define behavior for ZR_INV_RODTEP alias _RODTEP
+persistent table ztt_inv_rodtep
+lock dependent by _ADV_HEAD
+authorization dependent by _ADV_HEAD
+//etag master <field_name>
+{
+  update;
+  delete;
+
+  determination SetDefaultValues_RODTEP on modify { create; update; } //field invqty, invunit, invamt, invcurr; }
+
+  field ( numbering : managed, readonly ) Itemid;
+  field ( readonly ) invoiceno, invoiceitem;
+  association _ADV_HEAD;
+  mapping for ztt_inv_rodtep
+    {
+      Itemid         = itemid;
+      invoiceno      = invoice_no;
+      invoiceitem    = invoice_item;
+      Headid         = headid;
+      Invunit        = invunit;
+      Invqty         = invqty;
+      Invcurr        = invcurr;
+      Invamt         = invamt;
+      AdvNo          = adv_no;
+      Advunit        = advunit;
+      Advqty         = advqty;
+      Advcurr        = advcurr;
+      Advamt         = advamt;
+      rodtep_issuedt = rodtep_issuedt;
+      roadtep_rate   = roadtep_rate;
+      roadtep_value  = roadtep_value;
+      roadtep_valc   = roadtep_valc;
+      roadtep_inramt = roadtep_inramt;
+      roadtep_inrcur = roadtep_inrcur;
+    }
+}

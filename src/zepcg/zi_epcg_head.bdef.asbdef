@@ -1,0 +1,127 @@
+managed implementation in class zbp_i_epcg_head unique;
+strict ( 1 );
+
+define behavior for zi_epcg_head alias _EPCG_HEAD //alias <alias_name>
+persistent table zepcg_head ##UNMAPPED_FIELD
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+
+  determination numberrange on save { create; }
+  determination SupplName on save { field SuppManufacturersNo; }
+  create;
+  update;
+  delete;
+  field ( numbering : managed, readonly ) Id;
+  field ( mandatory : create ) FileNo;
+  field ( readonly ) SuppManufacturersAddr, systemno;
+  association _EPCG_ITEM { create; }
+
+  validation port on save { field port; create; update; }
+
+  mapping for zepcg_head
+    {
+      Id                     = id;
+      SystemNo               = system_no;
+      FileNo                 = file_no;
+      LicenceNo              = licence_no;
+      IssueDate              = issue_date;
+      ImpValidity            = imp_validity;
+      ExpValidity            = exp_validity;
+      Port                   = port;
+      Lcno                   = lcno;
+      LcDate                 = lc_date;
+      CifValue               = cif_value;
+      InrCifAmnt             = inrcif_amnt;
+      InrCifCurr             = inrcif_curr;
+      CifCurr                = cif_curr;
+      ExRateImp              = ex_rate_imp;
+      FobValue               = fob_value;
+      FobCurr                = fob_curr;
+      InrFobAmnt             = inrfob_amnt;
+      InrFobCurr             = inrfob_curr;
+      ExRateExp              = ex_rate_exp;
+      ForeignCurr            = foreign_curr;
+      ImpAmendmentvalue      = imp_amendmentvalue;
+      ImpAmendmentcurr       = imp_amendmentcurr;
+      ImpinrAmendmentcurr    = impinr_amendmentcurr;
+      ImpinrAmendmentvalue   = impinr_amendmentvalue;
+      ImpRevalidation        = imp_revalidation;
+      ExpAmendmentvalue      = exp_amendmentvalue;
+      ExpAmendmentcurr       = exp_amendmentcurr;
+      ExpinrAmendmentcurr    = expinr_amendmentcurr;
+      ExpinrAmendmentvalue   = expinr_amendmentvalue;
+      ExpRevalidation        = exp_revalidation;
+      DutySavedvalue         = duty_savedvalue;
+      DutySavedcurr          = duty_savedcurr;
+      BondNo                 = bond_no;
+      BondDate               = bond_date;
+      BondValue              = bond_value;
+      BondCurrency           = bond_currency;
+      BankGuaranteeNo        = bank_guarantee_no;
+      BankGuaranteeDate      = bank_guarantee_date;
+      BankGuaranteeValue     = bank_guarantee_value;
+      BankGuaranteeCurr      = bank_guarantee_curr;
+      BankGuaranteePer       = bank_guarantee_per;
+      SuppManufacturersNo    = supp_manufacturers_no;
+      SuppManufacturersName  = supp_manufacturers_name;
+      SuppManufacturersName1 = supp_manufacturers_name1;
+      SuppManufacturersName2 = supp_manufacturers_name2;
+      SuppManufacturersAddr  = supp_manufacturers_addr;
+      AvrExpPerformance      = avr_exp_performance;
+      avrexpperformancecurr  = avr_exp_performancecurr;
+      Status                 = status;
+      Remark1                = remark_1;
+      CreatedBy              = created_by;
+      CreatedAt              = created_at;
+      LastChangedBy          = last_changed_by;
+      LastChangedAt          = last_changed_at;
+      user_input_tetx        = user_input_tetx;
+    }
+
+
+}
+
+define behavior for ZI_EPCG_ITEM alias _EPCG_ITEM//alias <alias_name>
+persistent table zepcg_item
+lock dependent by _EPCG_HEAD
+authorization dependent by _EPCG_HEAD
+etag master LastChangedAt
+{
+  update;
+  delete;
+  field ( numbering : managed ) Itemid;
+  field ( readonly ) Maktx;
+  field ( readonly ) HeaderId, Itemid,auto_number;
+  field ( mandatory : create ) Type, Matnr;
+  determination fetchname on modify { field matnr; create; }
+  association _EPCG_HEAD;
+
+  determination get_nextno on modify { create; update; } //field invqty, invunit, invamt, invcurr; }
+
+  mapping for zepcg_item
+    {
+      Itemid          = itemid;
+      HeaderId        = header_id;
+      LineItemID      = lineitmid;
+      Type            = type;
+      Matnr           = matnr;
+      Maktx           = maktx;
+      Quatity         = quatity;
+      Baseunit        = baseunit;
+      HsnCode         = hsn_code;
+      DutySaved       = duty_saved;
+      DutySavedCurr   = duty_saved_curr;
+      CertificateNo   = certificate_no;
+      CertificateDate = certificate_date;
+      Remark2         = remark_2;
+      CreatedBy       = created_by;
+      CreatedAt       = created_at;
+      LastChangedBy   = last_changed_by;
+      LastChangedAt   = last_changed_at;
+      user_input_tetx = user_input_tetx;
+      auto_number     = auto_number;
+    }
+
+}

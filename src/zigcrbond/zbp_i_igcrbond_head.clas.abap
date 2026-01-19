@@ -1,0 +1,9 @@
+CLASS zbp_i_igcrbond_head DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zi_igcrbond_head.
+protected section.
+private section.
+ENDCLASS.
+
+
+
+CLASS ZBP_I_IGCRBOND_HEAD IMPLEMENTATION.
+ENDCLASS.

@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "adv lic po",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "adv lic po"
+  },
+  "ui5AppDetails": {
+    "appId": "zadvlicpon1"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_11956B12914EB64E3DA4C5DB7B7D143AE0DDC1E1_TM",
+    "semanticObject": "zadvlicpon1",
+    "action": "manage",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_11956B12914EB64E3DA4C5DB7B7D143AE0DDC1E1_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "adv lic po"
+      }
+    }
+  ]
+}

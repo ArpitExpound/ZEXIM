@@ -1,0 +1,55 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: { typeName: 'Adv License',
+                typeNamePlural: 'Adv License'}}
+annotate entity zi_advlicpo_adc with
+{
+  @UI.facet: [{  id : 'Item',
+  purpose: #STANDARD,
+  type: #IDENTIFICATION_REFERENCE,
+  label: 'Adv License',
+  position: 10
+  }]
+
+  @UI.hidden: true
+  Itemid;
+  @UI.hidden: true
+  @UI: { lineItem: [{ position: 10 }],
+  identification:  [{ position: 10 }],
+  selectionField:  [{ position: 10 }] }
+  Headid;
+  //    @UI: { lineItem: [{ position: 20 }],
+  //  identification:  [{ position: 20 }] }
+  //    Invunit;
+  @UI: { lineItem: [{ position: 20 }],
+  identification:  [{ position: 30 }] }
+  Invqty;
+  //    @UI: { lineItem: [{ position: 20 }],
+  //  identification:  [{ position: 40 }] }
+  //    Invcurr;
+  @UI: { lineItem: [{ position: 20 }],
+  identification:  [{ position: 50 }] }
+  Invamt;
+  @UI: { lineItem: [{ position: 20 }],
+  identification:  [{ position: 60 }] }
+  AdvNo;
+  @UI: { lineItem: [{ position: 20 }],
+  identification:  [{ position: 70 }] }
+  material2;
+  @UI: { lineItem: [{ position: 20 }],
+  identification:  [{ position: 80 }] }
+  Advqty;
+  //    @UI: { lineItem: [{ position: 20 }],
+  //  identification:  [{ position: 90 }] }
+  //    Advcurr;
+  @UI: { lineItem: [{ position: 20 }],
+  identification:  [{ position: 100 }] }
+  Advamt;
+  /* Associations */
+  //    _ADV_HEAD;
+  @UI: { lineItem: [{ position: 20 }],
+  identification:  [{ position: 110 }] }
+  advamt_usd;
+
+
+}

@@ -1,0 +1,161 @@
+@Metadata.layer: #CUSTOMER
+@UI.headerInfo:{
+    typeName: 'Billing Documents List',
+    typeNamePlural: 'Billing Documents',
+    title:{value: 'BillingDocument' },
+    imageUrl: 'PicUrl'
+  }
+@UI.presentationVariant: [{ sortOrder: [{by: 'BillingDocument' , direction: #DESC }] }]
+
+
+annotate entity zi_advlicinv_head with
+{
+  @UI.facet: [
+
+              {
+                   purpose: #HEADER,
+                   type: #DATAPOINT_REFERENCE,
+                   label: 'Quantity',
+                   position: 10,
+                   targetQualifier: 'BillingQuantity'
+               },
+               {
+                   purpose: #HEADER,
+                   type: #DATAPOINT_REFERENCE,
+                   label: 'ProductCode',
+                   position: 21,
+                   targetQualifier: 'ProductCode'
+               },
+
+               {
+                   purpose: #HEADER,
+                   type: #DATAPOINT_REFERENCE,
+                   label: 'Product',
+                   position: 22,
+                   targetQualifier: 'Product'
+               },
+
+               {
+                   purpose: #HEADER,
+                   type: #DATAPOINT_REFERENCE,
+                   label: 'Amount(INR)',
+                   position: 20,
+                   targetQualifier: 'BillingAmountInr'
+               },
+               {
+                   purpose: #HEADER,
+                   type: #DATAPOINT_REFERENCE,
+                   label: 'Amount(USD)',
+                   position: 30,
+                   targetQualifier: 'BillingAmount'
+               },
+
+
+  //               {  id : 'Header',
+  //                 purpose: #STANDARD,
+  //                 type: #IDENTIFICATION_REFERENCE,
+  //                 label: 'Purchase Order',
+  //                 position: 10 },
+
+              { id : 'Item',
+                purpose: #STANDARD,
+                type: #LINEITEM_REFERENCE,
+                label: 'Adv License',
+                position: 20,
+                targetElement: '_ADV_ITEM'},
+
+              { id : 'Item02',
+                purpose: #STANDARD,
+                type: #LINEITEM_REFERENCE,
+                label: 'EPCG',
+                position: 30,
+                targetElement: '_EPCG'},
+
+                { id : 'Item03',
+                purpose: #STANDARD,
+                type: #LINEITEM_REFERENCE,
+                label: 'DutyDraw Back',
+                position: 40,
+                targetElement: '_DDB'},
+
+//                { id : 'Item04',
+//                purpose: #STANDARD,
+//                type: #LINEITEM_REFERENCE,
+//                label: 'COO/FTA',
+//                position: 50,
+//                targetElement: '_COO'},
+
+                { id : 'Item05',
+                purpose: #STANDARD,
+                type: #LINEITEM_REFERENCE,
+                label: 'RODTEP',
+                position: 50,
+                targetElement: '_RODTEP'},
+
+                { id : 'Item04',
+                purpose: #STANDARD,
+                type: #LINEITEM_REFERENCE,
+                label: 'COO/FTA',
+                position: 60,
+                targetElement: '_COO'}                                
+                
+                ]
+
+  //@UI.facet: [{exclude: true}]
+
+  @UI.hidden: true
+
+  Headid;
+
+  @UI: { lineItem:[{ position: 05 }],
+  identification: [{ position: 05  } ]}
+  @UI.dataPoint: { qualifier: 'Status', title: 'Status' }
+  @UI.selectionField: [{ position: 10 }]
+  Status;
+
+  //@UI.selectionField: [{ position: 10 }]
+  @UI.lineItem: [{ position: 10 , importance: #HIGH  },
+  { type: #FOR_ACTION, label: 'Submit', dataAction: 'Submit1' }, 
+    { type: #FOR_ACTION, label: 'Unsubmit', dataAction: 'Unsubmit' }]
+  @UI.selectionField: [{ position: 10 }]
+  //, invocationGrouping: #CHANGE_SET  { type: #FOR_ACTION, label: 'Submit', dataAction: 'Submit' }
+  BillingDocument;
+
+  @UI: { lineItem:[{ position: 19 }],
+  identification: [{ position: 19  } ]}
+  @UI.dataPoint: { qualifier: 'BillingDocumentItem', title: 'Billing Document Item' }
+  //{ type: #FOR_ACTION, label: 'Copy', dataAction: 'copy', invocationGrouping: #CHANGE_SET   }]
+  BillingDocumentItem;
+
+  @UI: { lineItem:[{ position: 20 }],
+  identification: [{ position: 20  } ]}
+  @UI.dataPoint: { qualifier: 'Product', title: 'Material Desc' }
+  Product;
+
+
+  @UI: { lineItem:[{ position: 21 }],
+  identification: [{ position: 21  } ]}
+  @UI.dataPoint: { qualifier: 'ProductCode', title: 'Material' }
+  ProductCode;
+
+
+  @UI: { lineItem:[{ position: 30 }],
+  identification: [{ position: 30  } ]}
+  @UI.dataPoint: { qualifier: 'BillingQuantity', title: 'Billing Quantity' }
+  BillingQuantity;
+
+  @UI: { lineItem:[{ position: 50 }],
+  identification: [{ position: 50 }]}
+  @UI.dataPoint: { qualifier: 'BillingAmountInr', title: 'Amount(INR)' }
+  BillingAmountInr;
+
+  @UI: { lineItem:[{ position: 60 }],
+  identification: [{ position: 60 }]}
+  @UI.dataPoint: { qualifier: 'BillingAmount', title: 'Amount(FC)' }
+  BillingAmount;
+  @UI.selectionField: [{ position: 30 }]
+  ShippingbillNo;
+  /* Associations */
+  //    _ADV_ITEM;
+
+}

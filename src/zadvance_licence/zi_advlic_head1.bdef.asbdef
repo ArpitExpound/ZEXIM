@@ -1,0 +1,141 @@
+managed implementation in class zbp_i_advlic_head1 unique;
+strict ( 1 );
+
+define behavior for zI_advlic_head1 alias _ADV_HEAD //alias <alias_name>
+persistent table ztt_advlic_head1
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  field ( numbering : managed, readonly ) Headid;
+
+  field ( mandatory : create ) FileNo;// , Zcategory; //SystemNo,
+  field ( readonly ) systemno; //Changes by rutikk 27.01.2025
+  field ( mandatory : create ) LcifAmount, lcifcurr;
+  association _ADV_ITEM { create; }
+  determination numberrange on save { create; }
+
+  validation port on save { field por; create; update; }
+
+  mapping for ztt_advlic_head1
+    {
+      Headid        = headid;
+      Zcategory     = zcategory;
+      SystemNo      = system_no;
+      FileNo        = file_no;
+      AdvNo         = adv_no;
+      AdvDate       = adv_date;
+      ImpDate       = imp_date;
+      ExpDate       = exp_date;
+      Por           = por;
+      LcnoDate      = lcno_date;
+      LcDate        = lc_date;
+      LcifCurr      = lcif_curr;
+      LcifAmount    = lcif_amount;
+      ExrImp        = exr_imp;
+      LfvfCurr      = lfvf_curr;
+      LfvfAmount    = lfvf_amount;
+      ExrExp        = exr_exp;
+      ForCurr       = for_curr;
+      SionNo        = sion_no;
+      ImpReDate     = imp_re_date;
+      ExpReDate     = exp_re_date;
+      ValAdd        = val_add;
+      DsCurr        = ds_curr;
+      DsVal         = ds_val;
+      DsPer         = ds_per;
+      BondNo        = bond_no;
+      BondDate      = bond_date;
+      BondAmount    = bond_amount;
+      BondCurrency  = bond_currency;
+      BgNo          = bg_no;
+      BgDate        = bg_date;
+      BgCurr        = bg_curr;
+      BgAmount      = bg_amount;
+      BgPer         = bg_per;
+      SumAdd        = sum_add;
+      Status        = status;
+      Remark1       = remark_1;
+      //Added below fields by rutikk 27.01.2025
+      inrcif_curr   = inrcif_curr;
+      inrcif_amount = inrcif_amount;
+      inrfvf_curr   = inrfvf_curr;
+      inrfvf_amount = inrfvf_amount;
+      lcno_no       = lcno_no;
+      manf_name     = manf_name;
+      manf_name1    = manf_name1;
+      manf_name2    = manf_name2;
+      //      for_curr       = for_curr;
+      CreatedBy     = created_by;
+      CreatedAt     = created_at;
+      LastChangedBy = last_changed_by;
+      LastChangedAt = last_changed_at;
+      user_input    = user_input_tetx;
+    }
+
+}
+
+define behavior for zI_advlic_ITEM1 alias _ADV_ITEM //alias <alias_name>
+persistent table ztt_advlic_item1
+lock dependent by _ADV_HEAD
+authorization dependent by _ADV_HEAD
+etag master Lastchangedat
+{
+  update;
+  delete;
+  field ( numbering : managed ) Itemid;
+  field ( readonly ) HeadId, ihns_desc, auto_number;
+  field ( readonly : update ) zcategory;
+  field ( mandatory : create ) Zcategory;
+
+  determination get_nextno on modify { create; update; } //field invqty, invunit, invamt, invcurr; }
+  determination gethsndesc on save { field IhnsCode; }
+
+
+  association _ADV_HEAD;
+  mapping for ztt_advlic_item1
+    {
+      Itemid           = itemid;
+      Headid           = headid;
+      Impitem          = impitem;
+      Zcategory        = zcategory;
+      Matnr            = matnr;
+      ImpitemLicno     = impitem_licno;
+      Ibaseunit        = ibaseunit;
+      Iquatity         = iquatity;
+      IhnsCode         = ihns_code;
+      ihns_desc        = ihns_desc;
+      ImpCurr          = imp_curr;
+      ImpAmount        = imp_amount;
+      ImpamdCurr       = impamd_curr;
+      ImpamdAmount     = impamd_amount;
+      Expitem          = expitem;
+      ExpitemLicno     = expitem_licno;
+      Ebaseunit        = ebaseunit;
+      Equatity         = equatity;
+      EhnsCode         = ehns_code;
+      EmpCurr          = emp_curr;
+      EmpAmount        = emp_amount;
+      EmpamdCurr       = empamd_curr;
+      EmpamdAmount     = empamd_amount;
+      Remark2          = remark_2;
+      impinr_curr      = impinr_curr;
+      impinr_amount    = impinr_amount;
+      impinramd_curr   = impinramd_curr;
+      impinramd_amount = impinramd_amount;
+      empinr_curr      = empinr_curr;
+      empinr_amount    = empinr_amount;
+      empinramd_curr   = empinramd_curr;
+      empinramd_amount = empinramd_amount;
+      exem_material_r  = exem_material_r;
+      CreatedBy        = created_by;
+      CreatedAt        = created_at;
+      LastChangedBy    = last_changed_by;
+      LastChangedAt    = last_changed_at;
+      auto_number      = auto_number;
+      user_input       = user_input_tetx;
+    }
+}

@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Definition For COO FTA'
+define service ZSD_COO_FTA {
+  expose ZC_COO_FTA_HEAD as COO_FTA_HEAD;
+  expose ZC_COO_FTA_ITEM as COO_FTA_ITEM;
+}

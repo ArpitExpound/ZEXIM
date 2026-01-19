@@ -1,0 +1,209 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'EPCG Header',
+    typeNamePlural: 'EPCG Header',
+    title:{ value: 'SystemNo' }, description:{ value: 'FileNo' }
+  }
+annotate entity ZC_EPCG_HEAD with
+{
+
+  @UI.facet: [
+                {
+                    purpose: #HEADER,
+                    type: #DATAPOINT_REFERENCE,
+                    label: 'Status',
+                    position: 20,
+                    targetQualifier: 'status'
+                },
+    {
+
+  id : 'Header',
+  purpose: #STANDARD,
+  type: #IDENTIFICATION_REFERENCE,
+  label: 'EPCG Header',
+  position: 10
+   },
+   {
+  id : 'Item',
+  purpose: #STANDARD,
+  type: #LINEITEM_REFERENCE,
+  label: 'EPCG Items',
+  position: 20,
+  targetElement: '_EPCG_ITEM'
+   } ]
+
+  @UI.hidden: true
+  Id;
+  @UI: { lineItem:[{ position: 10 }],
+  identification: [{ position: 10 }],
+  selectionField: [{ position: 10 }] }
+  SystemNo;
+  @UI: { lineItem:[{ position: 20 }],
+  identification: [{ position: 20 }],
+  selectionField: [{ position: 20 }] }
+  FileNo;
+  @UI: { lineItem:[{ position: 30 }],
+  identification: [{ position: 30 }],
+  selectionField: [{ position: 30 }] }
+  LicenceNo;
+  @UI: { lineItem:[{ position: 40 }],
+  identification: [{ position: 40 }],
+  selectionField: [{ position: 40 }] }
+  IssueDate;
+  @UI: { lineItem:[{ position: 50 }],
+  identification: [{ position: 50 }]}
+  ImpValidity;
+  @UI: { lineItem:[{ position: 60 }],
+  identification: [{ position: 60 }]}
+  ExpValidity;
+  @UI: { lineItem:[{ position: 70 }],
+  identification: [{ position: 70 }]}
+  Port;
+  @UI: { lineItem:[{ position: 80 }],
+  identification: [{ position: 80 }]}
+  Lcno;
+  @UI: { lineItem:[{ position: 90 }],
+  identification: [{ position: 90 }]}
+  LcDate;
+  @UI: { lineItem:[{ position: 100 }],
+  identification: [{ position: 100 }]}
+  CifValue;
+  @UI: { lineItem:[{ position: 110 }],
+  identification: [{ position: 110 }]}
+  InrCifAmnt;
+  //  @UI: { lineItem:[{ position: 110 }],
+  //  identification: [{ position: 110 }]}
+  //  CifCurr;
+  @UI: { lineItem:[{ position: 120 }],
+  identification: [{ position: 120 }]}
+  ExRateImp;
+  @UI: { lineItem:[{ position: 130 }],
+  identification: [{ position: 130 }]}
+  FobValue;
+  @UI: { lineItem:[{ position: 140 }],
+  identification: [{ position: 140 }]}
+  InrFobAmnt;
+  //  @UI: { lineItem:[{ position: 140 }],
+  //  identification: [{ position: 140 }]}
+  //  FobCurr;
+  @UI: { lineItem:[{ position: 150 }],
+  identification: [{ position: 150 }]}
+  ExRateExp;
+  @UI: { lineItem:[{ position: 160 }],
+  identification: [{ position: 160 }]}
+  ForeignCurr;
+  @UI: { lineItem:[{ position: 170 }],
+  identification: [{ position: 170 }]}
+  ImpAmendmentvalue;
+  @UI: { lineItem:[{ position: 171 }],
+  identification: [{ position: 171 }]}
+  ImpinrAmendmentvalue;
+  //  @UI: { lineItem:[{ position: 180 }],
+  //  identification: [{ position: 180 }]}
+  //  ImpAmendmentcurr;
+  @UI: { lineItem:[{ position: 180 }],
+  identification: [{ position: 180 }]}
+  ImpRevalidation;
+  @UI: { lineItem:[{ position: 190 }],
+  identification: [{ position: 190 }]}
+  ExpAmendmentvalue;
+  @UI: { lineItem:[{ position: 200 }],
+  identification: [{ position: 200 }]}
+  ExpinrAmendmentvalue;
+  //  @UI: { lineItem:[{ position: 200 }],
+  //  identification: [{ position: 200 }]}
+  //  ExpAmendmentcurr;
+  @UI: { lineItem:[{ position: 210 }],
+  identification: [{ position: 210 }]}
+  ExpRevalidation;
+  @UI: { lineItem:[{ position: 220 }],
+  identification: [{ position: 220 }]}
+  DutySavedvalue;
+  //  @UI: { lineItem:[{ position: 230 }],
+  //  identification: [{ position: 230 }]}
+  //  DutySavedcurr;
+  @UI: { lineItem:[{ position: 240 }],
+  identification: [{ position: 240 }]}
+  BondNo;
+  @UI: { lineItem:[{ position: 250 }],
+  identification: [{ position: 250 }]}
+  BondDate;
+  @UI: { lineItem:[{ position: 260 }],
+  identification: [{ position: 260 }]}
+  BondValue;
+  //  @UI: { lineItem:[{ position: 270 }],
+  //  identification: [{ position: 270 }]}
+  //  BondCurrency;
+  @UI: { lineItem:[{ position: 280 }],
+  identification: [{ position: 280 }]}
+  BankGuaranteeNo;
+  @UI: { lineItem:[{ position: 290 }],
+  identification: [{ position: 290 }]}
+  BankGuaranteeDate;
+  @UI: { lineItem:[{ position: 300 }],
+  identification: [{ position: 300 }]}
+  BankGuaranteeValue;
+  //  @UI: { lineItem:[{ position: 310 }],
+  //  identification: [{ position: 310 }]}
+  //  BankGuaranteeCurr;
+  @UI: { lineItem:[{ position: 320 }],
+  identification: [{ position: 320 }]}
+  BankGuaranteePer;
+
+  @UI.hidden: true
+  @UI: { lineItem:[{ position: 330 }],
+  identification: [{ position: 330 }]}
+  SuppManufacturersNo;
+  @UI: { lineItem:[{ position: 340 }],
+  identification: [{ position: 340 }]}
+  SuppManufacturersName;
+
+  @UI: { lineItem:[{ position: 341 }],
+  identification: [{ position: 341 }]}
+  SuppManufacturersName1;
+
+  @UI: { lineItem:[{ position: 342 }],
+  identification: [{ position: 342 }]}
+  SuppManufacturersName2;
+
+  @UI.hidden: true
+  @UI: { lineItem:[{ position: 341 }],
+  identification: [{ position: 341 }]}
+  @UI.multiLineText: true
+  SuppManufacturersAddr;
+  @UI: { lineItem:[{ position: 360 }],
+  identification: [{ position: 360 }]}
+  AvrExpPerformance;
+  @UI: { lineItem:[{ position: 370 }],
+  identification: [{ position: 370 }]}
+  avrexpperformancecurr;
+  @UI: { lineItem:[{ position: 380,criticality: 'Criticality', importance: #HIGH }  ],
+  identification: [{ position: 380 }], selectionField: [{ position: 50 }] }
+  @UI.dataPoint: { title: 'Status', qualifier: 'status', criticality: 'Criticality' }
+  Status;
+  @UI: { lineItem:[{ position: 400 }],
+  identification: [{ position: 400 }]}
+  @UI.multiLineText: true
+  Remark1;
+
+  @UI: { lineItem:[{ position: 410 }],
+  identification: [{ position: 410 }]}
+  @UI.multiLineText: true
+  user_input_tetx;  
+
+  @UI: { lineItem:[{ position: 420 }],
+  identification: [{ position: 420 }]}
+  avl_balance;
+
+  @UI.hidden: true
+  CreatedBy;
+  @UI.hidden: true
+  CreatedAt;
+  @UI.hidden: true
+  LastChangedBy;
+  @UI.hidden: true
+  LastChangedAt;
+
+
+
+}

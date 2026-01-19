@@ -1,0 +1,9 @@
+@EndUserText.label: 'Adv. License Master Service Definition'
+define service ZSD_ADVINV_HEAD {
+  expose zi_advlicinv_head as ADVLIC_HEAD;
+  expose zi_inv_adc        as ADVLIC_ITEM;
+  expose zi_inv_ddb        as DDB;
+  expose zi_inv_epcg       as EPCG;
+  expose zi_inv_rodtep     as RODTEP;
+  expose zi_inv_coo        as COO;
+}

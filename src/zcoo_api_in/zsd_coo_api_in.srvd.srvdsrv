@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition For COO API'
+define service ZSD_COO_API_IN {
+  expose ZC_COO_API_IN;
+}

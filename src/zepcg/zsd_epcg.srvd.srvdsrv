@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Definition For EPCG'
+define service ZSD_EPCG {
+  expose ZC_EPCG_HEAD as EPCG_HEAD;
+  expose ZC_EPCG_ITEM as EPCG_ITEM;
+}

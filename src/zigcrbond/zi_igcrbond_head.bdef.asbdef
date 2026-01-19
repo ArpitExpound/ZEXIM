@@ -1,0 +1,101 @@
+managed implementation in class zbp_i_igcrbond_head unique;
+strict ( 1 );
+
+define behavior for ZI_IGCRBOND_HEAD alias _IGCRBOND_HEAD
+//draft table zigcrbond_head_d
+persistent table zigcrbond_head ##UNMAPPED_FIELD
+
+lock master
+//total etag lastchangedat
+authorization master ( instance )
+//etag master <field_name>!
+{
+  create;
+  update;
+  delete;
+
+  field ( numbering : managed, readonly ) Id;
+  field ( mandatory : create ) FileNo;
+  association _IGCRBOND_ITEM { create; }
+  field ( readonly ) systemno;
+  determination numberrange on save { create; }
+
+  validation port on save { field BgPortCode; create; update; }
+
+  mapping for zigcrbond_head
+    {
+      Id               = id;
+      SystemNo         = system_no;
+      FileNo           = file_no;
+      BondNo           = bond_no;
+      BondDate         = bond_date;
+      BondAmount       = bond_amount;
+      BondCurrency     = bond_currency;
+      ExRate           = ex_rate;
+      BgPerct          = bg_perct;
+      BgAmount         = bg_amount;
+      BgCurrency       = bg_currency;
+      BgPortCode       = bg_port_code;
+      BondExpDate      = bond_exp_date;
+      AmendmentQty     = amendment_qty;
+      AmendmentQtyUnit = amendment_qty_unit;
+      AmendmentDate    = amendment_date;
+      Status           = status;
+      Remark1          = remark_1;
+      CreatedBy        = created_by;
+      CreatedAt        = created_at;
+      LastChangedBy    = last_changed_by;
+      LastChangedAt    = last_changed_at;
+      user_input_tetx  = user_input_tetx;
+    }
+}
+
+define behavior for ZI_IGCRBOND_ITEM alias _IGCRBOND_ITEM
+//draft table zigcrbond_item_d
+persistent table zigcrbond_item
+lock dependent by _IGCRBOND_HEAD
+authorization dependent by _IGCRBOND_HEAD
+etag master Lastchangedat
+
+//etag master <field_name>
+{
+  update;
+  delete;
+  field ( numbering : managed ) Itemid;
+  field ( readonly : update ) Itemid;
+  field ( readonly ) Maktx;
+  field ( readonly ) HeaderId;
+  field ( mandatory : create ) Matnr;
+  determination fetchname on modify { field matnr; create; }
+  determination gethsndesc on save { field hnsCode; }
+
+  association _IGCRBOND_HEAD;
+  //{ with draft; }
+  mapping for zigcrbond_item
+    {
+      Itemid          = itemid;
+      HeaderId        = header_id;
+      LineItem        = lineitem;
+      Matnr           = matnr;
+      Maktx           = maktx;
+      Quatity         = quatity;
+      Baseunit        = baseunit;
+      HnsCode         = hns_code;
+      hns_desc        = hns_desc;
+      MaterialRate    = material_rate;
+      AssessableValue = assessable_value;
+      AssessableWaerk = assessable_waerk;
+      BasicSws        = basic_sws;
+      BasicWaerk      = basic_waerk;
+      Igst            = igst;
+      IgstWaerk       = igst_waerk;
+      TotalDuty       = total_duty;
+      TotalDutyWaerk  = total_duty_waerk;
+      Remark2         = remark_2;
+      CreatedBy       = created_by;
+      CreatedAt       = created_at;
+      LastChangedBy   = last_changed_by;
+      LastChangedAt   = last_changed_at;
+      user_input_tetx = user_input_tetx;
+    }
+}

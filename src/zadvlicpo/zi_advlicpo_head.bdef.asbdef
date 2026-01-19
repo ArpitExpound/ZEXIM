@@ -1,0 +1,60 @@
+projection;
+strict ( 1 );
+
+define behavior for zi_advlicpo_head //alias <alias_name>
+{
+  use create;
+  use update;
+  use delete;
+
+ use association _igcr { create; }
+ use association _ADV_ITEM  { create; }
+ use association _EPCG  { create; }
+ use association _RODTEP  { create; }
+ use association _COO { create; }
+
+
+  use action copy;
+//  use action submit;
+
+}
+
+define behavior for zi_advlicpo_adc //alias <alias_name>
+{
+  use update;
+  use delete;
+  use association _ADV_HEAD;
+  }
+
+define behavior for zi__igcr_bond //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use association _ADV_HEAD;
+}
+
+define behavior for ZI_EPCG //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use association _ADV_HEAD;
+}
+
+
+define behavior for ZI_RODTEP //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use association _ADV_HEAD;
+}
+
+define behavior for ZI_COO //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use association _ADV_HEAD;
+}

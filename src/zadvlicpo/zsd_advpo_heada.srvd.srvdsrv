@@ -1,0 +1,9 @@
+@EndUserText.label: 'Service Definition For PO Tagging New'
+define service ZSD_ADVPO_HEADA {
+  expose zi_advlicpo_head as ADVLIC_HEAD;
+  expose zi_advlicpo_adc  as ADVLIC_ITEM;
+  expose zi__igcr_bond    as igcr;
+  expose ZI_EPCG          as EPCG;
+  expose ZI_RODTEP        as RODTEP;
+  expose zi_coo           as COO;
+}

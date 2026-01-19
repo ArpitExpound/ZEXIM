@@ -1,0 +1,11 @@
+CLASS zbp_r_advlicpo_head03 DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zr_advlicpo_head.
+CLASS-DATA : it_final type table of ztt_advpo_head.
+
+
+
+ENDCLASS.
+
+
+
+CLASS ZBP_R_ADVLICPO_HEAD03 IMPLEMENTATION.
+ENDCLASS.
